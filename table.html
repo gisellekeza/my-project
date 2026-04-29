@@ -1,0 +1,134 @@
+        <!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Expense</title>
+</head>
+<body>
+    <style>
+  body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .form-box {
+            background: #fff;
+            width: 350px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #ccc;
+            cursor: point;
+        }
+        td button{
+            background-color: red;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th {
+            background: #1976d2;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        .delete-button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+        }
+</style>
+    <h1>Monthly Expense</h1>
+    <div class="form-box">
+        <input type="text" id="category" placeholder="Expense Category">
+        <input type="number" id="amount" placeholder="Amount">
+        <input type="date" id="date">
+        <button onclick="addExpense()">Save</button>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Delete</th>
+            </tr>
+            <tr>
+                <td>housing</td>
+                <td>1000000</td>
+                <td>2026-04-04</td>
+                <td><button onclick="deleteRow(this)">delete</button></td>
+            </tr>
+            <tr>
+                <td>transport</td>
+                <td>20000</td>
+                <td>2026-04-12</td>
+                <td><button onclick="deleteRow(this)">delete</button></td>
+            </tr>
+            <tr>
+                <td>airtime</td>
+                <td>5000</td>
+                <td>2026-04-04</td>
+                <td><button onclick="deleteRow(this)">delete</button></td>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+<script>
+function addExpense() {
+    let category = document.getElementById("category").value;
+    let amount = document.getElementById("amount").value;
+    let date = document.getElementById("date").value;
+    if (category === "" || amount === "" || date === "") {
+        alert("Please fill all fields");
+        return;
+    }
+    let table = document.getElementById("tableBody");
+    let row = table.insertRow();
+    row.insertCell(0).innerText = category;
+    row.insertCell(1).innerText = amount;
+    row.insertCell(2).innerText = date;
+    let deleteCell = row.insertCell(3);
+    let btn = document.createElement("button");
+    btn.innerText = "Delete";
+    btn.className = "delete-btn";
+    btn.onclick = function() {
+        table.deleteRow(row.rowIndex - 1);
+    };
+    deleteCell.appendChild(btn);
+    document.getElementById("category").value = "";
+    document.getElementById("amount").value = "";
+    document.getElementById("date").value = "";
+}
+function deleteRow(button) {
+    let row = button.parentNode.parentNode;
+    row.remove();
+}
+</script>
+</body>
+</html>
